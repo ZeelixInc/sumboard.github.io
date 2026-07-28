@@ -1,5 +1,15 @@
 # Changelog
 
+::: tip Current Sumboard product updates
+Sumboard's product updates now live in one place:
+**[www.sumboard.io/changelog](https://www.sumboard.io/changelog)**.
+
+Both releases below have been migrated there in full, so the page above is the complete record —
+[July 3, 2024](https://www.sumboard.io/changelog#pdf-layout-builder-2024-07-03) and
+[June 10, 2024](https://www.sumboard.io/changelog#workspace-settings-2024-06-10) are deep-linkable
+there. This page is kept as an archive until a redirect is in place.
+:::
+
 ## July 3, 2024 - PDF layout builder
 ![PDF layout in Sumboard Embedded Analytics](pdf-layout.jpg)
 We're excited to announce our latest release, packed with powerful new features to enhance your customer-facing analytics experience!
