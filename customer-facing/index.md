@@ -1,20 +1,41 @@
 # Customer-facing features
-Sumboard offers a suite of customer-facing features designed to enhance user experience and provide valuable insights through interactive and customizable dashboards. 
+
+This section describes what the people who view your dashboards can do: your customers inside your product, or anyone who opens a share link. You decide per share link and per embed which of these are available.
 
 ## Interactivity
-Interactivity in Sumboard enables users to actively engage with the data presented in dashboards. Users can hover over data points for more details or use the compare feature to analyze data against a preceding period.
+
+Viewers can hover over a data point to see its values, click a legend item to hide or show a series, sort a table by clicking a column header, and search in tables that have search turned on.
 
 ![Chart interactivity](../dashboard-editor/chart-configs/interactions.jpg)
 
 ## Filtering
-Filtering is a key feature that enables users to refine the data displayed in dashboards based on specific criteria. Filters can be applied dynamically, allowing users to focus on particular date ranges, data values, or custom conditions, providing a more tailored view of the data.
+
+With **Allow filters** on, viewers get the dashboard's filter bar: a calendar for the time range, the aggregation, and your custom dropdowns. You choose which filters they see. See [Filtering](/filters/).
 
 ![Filtering](../dashboard-editor/filters/filter.jpg)
 
+## Comparing periods
+
+In the calendar, viewers can compare the selected range with the preceding period or with the same period last year. Charts then show both periods. See [Compare](/customer-facing/compare/).
+
+## Exporting
+
+Viewers can export a whole dashboard to PDF, Excel or an image, and a single chart to Excel, CSV or an image. See [Exports and reports](/customer-facing/reports/).
+
 ## Scheduling
-The scheduling feature allows users to set up regular email reports and updates. By configuring schedules, users can receive up-to-date data and insights directly in their inboxes at specified intervals, in PDF or Excel format, ensuring they stay informed without needing to manually check the dashboards.
+
+With **Allow schedules** on, viewers can have a dashboard sent to them by email on a schedule, as PDF, Excel or image. See [Scheduling](/customer-facing/schedules/).
 
 ![Schedules](schedules.jpg)
 
-## Exporting
-Sumboard provides exporting capabilities, allowing users to export dashboards and data into formats such as PDF, or Excel. This feature is essential for offline analysis, reporting, and sharing insights with others outside the platform.
+## Light and dark
+
+Viewers can switch the dashboard between a light and a dark theme from its menu.
+
+## Analytics portals
+
+A portal gives your customers a whole analytics area instead of one dashboard: they browse the dashboards you publish, build their own, and ask questions about their data in plain language. See [Analytics portals](/customer-facing/portals/).
+
+## On a phone
+
+Dashboards adapt to small screens automatically. See [Mobile layout](/layouts/mobile/).

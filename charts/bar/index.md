@@ -1,25 +1,53 @@
-# Bar Chart
+# Bar charts
 
 ![Bar chart](bar.jpg)
 
-Bar charts are ideal for visually comparing data across different categories. They use rectangular bars where the length of each bar corresponds to the data being represented.
+Bar charts compare values across categories. Sumboard has three bar chart types, and you can switch between them at any time from the **Type** select in the chart sidebar:
 
-## Configuration Options
+- **Bar Chart**: one bar per category, for one or more measures.
+- **Grouped bar**: bars split by a second dimension, shown side by side.
+- **Stacked bar**: bars split by a second dimension, stacked on top of each other.
 
-In the configuration sidebar, you can customize the bar chart with the following options:
+## Data tab
 
-- **Chart type**: Switch between different chart types to visualize your data. Sumboard will map the columns based on its best guess to build the visualization.
-- **Chart title**: Add or disable the chart title to provide context to your data.
-- **X-axis**: Select the column to display on the x-axis. You can enable multiple columns for comparison.
-- **Y-axis**: Choose the column for the y-axis. Only one column is allowed for the y-axis.
-- **Column titles**: Customize the titles of the columns displayed on the chart.
-- **Column type**: Choose from **Date/time**, **number**, **currency**, **percent**, or **string** for each column.
+- **X-axis**: the column with the categories or dates.
+- **Y-axis**: the column with the values. Use **Add axis** to show more than one measure.
+- **Group by**: the column that splits each bar into groups. Choosing a **Group by** column on a Bar Chart turns it into a Grouped bar; clearing it turns it back.
+- **Line**: draws a line over the bars, for example a target or a trend. See [Line on a bar chart](#line-on-a-bar-chart).
 
-### Column type options
+For each column you can set a **Display name**, the **Column Type** and its format. See [column types and formats](/charts/#column-types-and-formats).
 
-- **Number**: Define the number of decimal places to display.
-- **Currency**: Specify the currency placeholder (default is set in workspace settings).
-- **Duration**: Select the style for displaying duration: Narrow, Short, or Long. Duration types are used for displaying specific durations (e.g., 3 seconds).
+**Skip compare** excludes a column from the comparison period when viewers use [Compare with](/customer-facing/compare/).
 
-## Grouped Bar Chart
-The grouped bar chart variation allows you to select both row and column dimensions instead of traditional x and y-axis settings. This flexibility enables you to compare data across multiple categories within each group.
+## Style tab
+
+- **Chart title** and **Hide border**.
+- **Orientation**: **Vertical** or **Horizontal**.
+- **Default sort**: the column to sort by and the order, **Ascending** or **Descending**.
+- **Data labels**: show the value on each bar, with a **Position** (**Inside** or **Outside**) and a **Background** (**None** or **Filled**).
+- **Grid lines**: both directions, horizontal only, or none.
+- **Legend position** (**Top**, **Bottom**, **Left**, **Right**) and **Legend alignment**.
+- **Show totals**: shows a total for each series in the legend. Choose the **Aggregation** (**Sum**, **Avg** or **Count**) and the **Total chip size** (**Small** or **Large**).
+
+## Stacked bar options
+
+Stacked bars have a few extra settings:
+
+- **Stack totals**: shows the total above each stack. Totals update when a viewer filters the dashboard or hides a series.
+- **100% stacked**: shows every stack as 100%, to compare proportions.
+- **Data labels** get a **Content** setting: **Value**, **Percent** or **Both**. The original values stay in the tooltip.
+
+## Line on a bar chart
+
+Use **Line** in the Data tab to draw one of your numeric measures as a line on top of the bars.
+
+- **Shows**: **Values**, **Rolling average** or **Cumulative total**. For a rolling average, **Window** sets how many points are averaged (2 to 365, 3 by default).
+- **Use the bars' axis**: turn it off to give the line its own axis on the right. The second axis has its own **Axis title** and **Format**.
+
+## Aggregation
+
+Grouped bar charts have an **Aggregation** dropdown on the chart card: **None**, **Sum**, **Average**, **Min**, **Max**, **Count** or **Count distinct**. It controls how values are combined when several rows fall into the same bar.
+
+## Compare with
+
+Every bar type supports [Compare with](/customer-facing/compare/). The current and the comparison period are shown side by side, with the difference in the tooltip.

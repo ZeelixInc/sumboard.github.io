@@ -1,28 +1,47 @@
 # Workspace settings
-Workspace settings allow you to set up default settings that will apply to your dashboards.
+
+Workspace settings are the defaults for everything in your workspace. Open them from the workspace menu in the top bar of the Editor.
 
 ![Workspace settings](workspace-settings.jpg)
 
-Here's what you can control at the dashboard level:
+**Settings** has these pages:
 
-**Organization Name**:
-You can change the name of your organization. This name is not publicly displayed and serve only for identification purposes only.
+| Page | What it is for |
+|---|---|
+| **Workspace** | Organisation name, default language, formats, limits and the secret key. Described on this page. |
+| [Users](/administration/users/) | Invite and remove team members. |
+| **Billing** | Your plan and subscription. Visible to the workspace owner. |
+| [Customisation](/administration/customization/) | Colour palettes for your charts. |
+| [Notifications](/administration/notifications/) | Sender, support address and unsubscribe pages for scheduled emails. |
+| [Export](/administration/export/) | File names, Excel template and PDF settings. |
+| [Schedule](/administration/schedule/) | The custom schedule type. |
+| [AI](/administration/ai/) | Your own AI provider key. Visible to admins and the owner. |
 
-**Language**:
-Set the default language for your dashboards. This language will be used in shared links or embedded apps by default. You can also override this setting at the individual dashboard level.
+## Organisation settings
 
-**Timezone**:
-Specify the default timezone for your charts. This timezone will be used when displaying timestamp values. Like the language setting, this can also be changed at the dashboard level.
+Most of these are defaults that a single dashboard can override in its [dashboard settings](/dashboard-editor/configuration/), and that an embed can set per viewer in the [token](/embedding/localization/).
 
-**Date and Time Formats**:
-**Define the default formats for displaying date and time values in your charts. These formats ensure consistency in how date and time information is presented across all charts. You can override these settings at the chart level if needed.
+- **Organization name**: the name of your workspace. It is not shown to your viewers.
+- **Language**: the default language of dashboards in share links and embeds.
+- **Timezone**: the default time zone for dates and times.
+- **Locale**: how numbers, currencies and dates are formatted, for example English (United States).
+- **Date and time formats**: whether date values show the date, the time or both by default.
+- **Query Editor row limit**: how many rows the query editor previews. 100 by default.
+- **Chart row limit**: how many rows a chart loads in the Editor. 5,000 by default. It applies to the Editor only, not to exports or to the dashboards your viewers open.
+- **Currency** and **Precision value**: the default currency symbol and number of decimals.
 
-**Other Settings**:
-Set default options for how number and currency data types are displayed in your charts. These settings can be customized at the chart level to meet specific needs.
+Click **Update settings** to save.
 
-**Secret Key**:
-Your Sumboard secret key is crucial for embedding your dashboards securely.
+## Secret key
+
+The secret key signs the tokens of your embedded dashboards. See [Back-end setup](/embedding/backend/).
 
 :::warning
-Treat your secret key like a password. Anyone who has access to your key will be able to embed your dashboards. Do not share your key on GitHub or any other public platform. For more information on how to protect your key, please refer to the documentation.
+Treat your secret key like a password. Anyone who has it can sign tokens for your dashboards. Keep it on your server, and never put it in front-end code or a public repository.
 :::
+
+**Generate new key** replaces the key. Applications that sign tokens with the old key lose access immediately, and this cannot be undone, so update your back-end at the same moment.
+
+## Billing
+
+The **Billing** page shows your plan and lets you change it or manage your subscription. Some features described in this documentation depend on your plan; the current plans are on the [pricing page](https://www.sumboard.io/pricing).

@@ -1,16 +1,50 @@
 # Custom filters
-Custom filters in Sumboard provide you with the flexibility to tailor your customers filtering needs according to specific data. Unlike default filters, which offer predefined options like time ranges or aggregations, custom filters allow you to define your own filtering criteria based on your unique data sets.
 
-A custom filter presents as a dropdown UI with multi-select capabilities, allowing users to choose from a range of options to refine their data visualization. Custom filters are populated with values retrieved directly from your connected data sources.
+A custom filter is a dropdown whose options come from your own data: countries, product categories, sales reps, stores. You write a query that returns the options, and viewers pick one or several.
 
-To create and configure a custom filter you have to navigate to **Filters** section. Click on the **Add a filter** button.
+## Create a custom filter
+
+Open **Filters** and click **Add a filter**.
 
 ![Custom filter](custom-filter.jpg)
 
-In the modal that opens you have to specify:
-* **Filter name**: Enter a descriptive name. It will be the filter label and it can be overriden on the dashboard level.
-* **Filter type**: Choose the appropriate filter type.
-* **Filter key**: Specify the filter key, which is used in the query to apply the filter to specific charts. This ensures that the aggregation filter is applied correctly to the data.
-* **Data source**: Select the relevant data source from which you want to query the values.
-* **Filter query**: Write a query to extract the values. Once the query is executed, the retrieved values will be available in a dropdown menu within the custom filter options. 
-* **Default value**: Define the default values. These values determine the initial state of the filter when the dashboard is loaded. You can override the default value on the dashboard level if needed.
+Fill in:
+
+- **Filter name**: the title shown in the filter bar.
+- **Filter type**: **Custom filter**.
+- **Filter key**: the name used in queries, for example `country`.
+- **Single select**: turn it on if viewers may pick only one value. By default they can pick several.
+- **Data source**: the connection the options are queried from. It starts on your default data source.
+- **Query**: a query that returns the options. Click **Run** to see them.
+- **Default value**: the selection the filter has when a dashboard opens. Pick specific values from the query result, or use **All**, **First** or **None**.
+
+## Use it in a chart
+
+Reference the filter key in the chart's query:
+
+```sql
+SELECT country, SUM(amount) AS revenue
+FROM orders
+WHERE {country:country}
+GROUP BY country
+```
+
+With several values selected, the condition becomes `country IN (...)`. With nothing selected it does not restrict the result.
+
+## Options that depend on another filter
+
+The query of a custom filter can itself use token filters and other custom filters. This gives you:
+
+- **Options per customer.** Use a [token filter](/filters/external/) in the query, so each customer only sees their own options:
+
+```sql
+SELECT DISTINCT store_name FROM stores WHERE {customer_id:customer}
+```
+
+- **Dependent dropdowns.** Use another custom filter in the query, so that picking a country limits the list of cities:
+
+```sql
+SELECT DISTINCT city FROM stores WHERE {country:country}
+```
+
+When a filter's options depend on other filters, its default value is **All**, **First** or **None**, because the actual options are only known when the dashboard loads.

@@ -1,60 +1,58 @@
-# PDF layout
-The PDF layout feature in Sumboard empowers users to create and manage the layout of charts specifically tailored for PDF export.
+# PDF view
 
-By default the PDF layout will have the properties set up on the workspace level:
+The PDF view is the layout used when a dashboard is exported as a PDF or sent as a scheduled PDF report. It lets you arrange the charts for paper without changing what viewers see on screen.
+
+![PDF layout](layout.jpg)
+
+## Open the PDF view
+
+1. Open a dashboard in the editor.
+2. Choose **PDF view** in the view switcher in the top bar.
+
+The page shows the PDF header (title, description, logo and the "Generated at" date), the applied filters, and the charts.
+
+## In sync or out of sync
+
+A new dashboard's PDF view is **In sync** with the Screen view: it mirrors the screen layout, and new charts are added to it automatically.
+
+As soon as you move, resize or hide a chart in the PDF view, it becomes **Out of sync** and keeps its own layout from then on. To go back, click **Sync**. This overwrites the PDF layout (chart order, sizes and hidden charts) with the current Screen view.
+
+## Arrange charts for PDF
+
+- Drag charts to reposition them and use the resize handles to change their size. This does not affect the Screen view.
+- To leave a chart out of the PDF, select it and turn on **Hide on PDF** under **Display options**. Hidden charts are listed in the hidden charts menu, where you can show them again.
+
+:::warning
+Deleting a chart removes it from every layout, not only from the PDF. To keep it on screen, hide it instead.
+:::
+
+Changes to a chart's query or configuration apply to all layouts.
+
+## Filters in the PDF
+
+The PDF lists the filters that were applied when it was generated. In the PDF view you can hide individual filters from the export and edit the "Applied filters" title.
+
+## PDF settings
+
+The defaults for all dashboards are set in **Settings > Export**, see [Export settings](/administration/export/):
 
 ![PDF Settings](pdf_settings.jpg)
 
-## PDF report builder
-![PDF layout](layout.jpg)
+To change them for one dashboard, open its [dashboard settings](/dashboard-editor/configuration/#pdf-layout) and click **Override** on a setting under **PDF layout**:
 
-The PDF Layout Builder is a powerful feature in Sumboard that allows you to customize how your dashboards appear when exported as PDFs. This feature gives you full control over the layout, size, and content of your PDF exports, ensuring that your analytics look professional and on-brand when shared with your customers.
+- **Orientation**: Portrait or Landscape.
+- **Paper size**: A0 to A4.
+- **Font size**: Extra Small, Small, Base, Large or Extra Large.
+- **Show filters in PDF export**
 
-### Accessing the PDF Layout Builder
+The logo in the PDF header is set for the whole workspace in the export settings.
 
-1. Open the dashboard you want to customize.
-2. In the navbar, find and click on the new "PDF Layout Switcher" item.
-3. Your view will switch to the PDF layout editor.
+## Tips
 
-### PDF settings 
+1. Build the Screen view first, then adjust the PDF view where paper needs something different.
+2. Hide charts that only make sense interactively, such as long tables with search.
+3. Export a PDF after layout changes to check the page breaks.
 
-In the settings sidebar, you'll find PDF layout settings:
-
-- **Page Size**: Choose from standard sizes (A4, A3, etc.).
-- **Orientation**: Select portrait or landscape.
-- **Font size**: Adjust the font size as needed.
-- **Filter Display**: Toggle whether filters should be displayed in the PDF export.
-- **Reset Options**: Use the "Reset Layout Settings" button to revert to your organization's default settings.
-
-## Working with Charts in PDF Layout
-
-When you first switch to PDF layout for a new dashboard, it will mirror your desktop layout. The PDF layout becomes independent once you make any changes to it.
-
-### Moving and Resizing Charts
-
-- Click and drag charts to reposition them.
-- Use the resize handles to adjust chart sizes.
-- Changes made in PDF layout do not affect other layouts (desktop, mobile).
-
-### Hiding/Showing Charts
-
-1. Select a chart.
-2. In the config sidebar, use the "Hide from PDF Layout" button to hide it from the PDF.
-3. Hidden charts appear in a separate section on the dashboard.
-4. To show a hidden chart, select it in the "Hidden charts" menu and click "Show in PDF Layout".
-
-### Deleting Charts
-:::warning
-Deleting a chart in any layout (including PDF) will remove it from all layouts.
+:::info
+Whether the PDF layout builder is available depends on your plan.
 :::
-
-### Chart Configurations
-
-- Changes to chart configurations (like data settings, colors, etc.) in PDF layout will apply to all layouts.
-
-## Best Practices
-
-1. Start with your desktop layout and then customize for PDF as needed.
-2. Consider your audience and the way they'll consume the PDF when deciding on layout and content.
-3. Use the hide/show feature to create PDF-specific views that might differ from your interactive dashboard.
-4. Test your PDF export regularly as you make changes to ensure it looks as expected.

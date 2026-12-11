@@ -1,45 +1,51 @@
 # Dashboard localization
-To provide your users with different language, timezone, and localization options, you can pass a `config` parameter when generating the token on the server side. 
 
-Here is an example of how to implement this:
+An embedded dashboard can be shown in each viewer's own language, time zone and number format. Your back-end sets these in the token, under `config`, so the same dashboard can look right for a customer in Paris and a customer in New York.
+
+## Set the localisation in the token
+
 ```ts
-import { FiltersValues } from '@zeelix/types';
 import { sign } from 'jsonwebtoken';
 
-interface Config {
-  timezone?: string,
-  language?: string,
-  columns?: {
-    currency?: { locale: string },
-    number?: { locale: string },
-    date?: { locale: string },
-  }
-}
-
 const st = '<DASHBOARD_SHARED_TOKEN>';
-
 const companySecretKey = '<COMPANY_SECRET_KEY>';
 
-const config: Config = {
-  timezone: '+0200',
-  language: 'en',
+const config = {
+  language: 'fr',
+  timezone: 'Europe/Paris',
+  locale: 'fr-FR',
   columns: {
-    currency: { locale: 'en' },
-    number: { locale: 'en' },
-    date: { locale: 'en' },
-  }
+    currency: { locale: 'fr-FR' },
+    number: { locale: 'fr-FR' },
+    date: { locale: 'fr-FR' },
+  },
 };
 
-const token = sign({ st, config }, companySecretKey);
+const token = sign({ st, config }, companySecretKey, { expiresIn: '1h' });
 ```
-## `Config` interface
-The `Config` interface provides additional configuration options that can be passed during the initialization of the Sumboard token. This interface includes the following properties:
-- `timezone` (optional): A string representing the timezone of the data displayed on the dashboard.
-- `language` (optional): A string representing the language of the dashboard.
-- `columns` (optional): An object containing configuration options for the currency, number, and date columns.
 
-## `Columns` properties
-The `columns` property of the `Config` interface includes the following sub-properties: 
-- `currency` (optional): An object containing a `locale` string that represents the currency formatting to be used for columns containing currency data.
-- `number` (optional): An object containing a `locale` string that represents the number formatting to be used for columns containing numerical data.
-- `date` (optional): An object containing a `locale` string that represents the date formatting to be used for columns containing date data.
+## `config` options
+
+All options are optional.
+
+- `language`: the language of the dashboard's texts, for example `'fr'`. The dashboard needs a translation in this language; see [Localization](/dashboard-editor/localization/).
+- `timezone`: the time zone dates and times are shown in, as an IANA name such as `'Europe/Paris'`.
+- `locale`: the locale used to format numbers, currencies and dates, for example `'fr-FR'`.
+- `columns`: a locale for one kind of column, if it should differ from `locale`:
+  - `currency`: `{ locale: string }` for currency columns
+  - `number`: `{ locale: string }` for number columns
+  - `date`: `{ locale: string }` for date columns
+
+## Which setting wins
+
+Localisation is set at three levels. From general to specific:
+
+1. the workspace defaults, in [Workspace settings](/administration/)
+2. the dashboard, under **Localisation** in the [dashboard settings](/dashboard-editor/configuration/#localisation)
+3. the viewer: the token `config` for an embed, or **Override localisation** on a share link
+
+A more specific setting replaces a more general one, and anything you leave out falls back to the level above.
+
+## Portals
+
+The same `config` works in the token of an [embedded portal](/embedding/portal/). `language` also sets the language of the portal's navigation.

@@ -1,14 +1,36 @@
-# Introduction
-The versioning feature empowers product teams to effectively manage multiple environments, like development and production, and maintain control over dashboard updates.
+# Versioning
 
-By default, Sumboard creates two environments: staging and production. However, you have the flexibility to add as many additional environments as needed to suit your workflow.
+Every dashboard has a draft and a published version. You work on the draft; your viewers see the published version. Nothing you change reaches a share link or an embed until you publish.
 
-## How versioning works:
-1. **Data source setup**: You can add different data sources for each environment.
-2. **Draft mode:** Dashboard configurations, such as chart positions, sizes, translations, filters, dashboard settings, and layouts, automatically transition to draft status when changes are made.
-3. **Publishing:** Once changes are finalized, you can publish the new version, making it live and accessible to your customers.
-3. **Switching environments:** Switch between different environments to update or test your dashboards.
+## Draft and published
 
-:::info
-The initial version features a single publish button for direct deployment to production. While environment tags are prepared in the backend and database, they are not yet implemented.
-:::
+- A new dashboard is a **Draft**. It has no live version yet.
+- Changes you make in the editor (charts, queries, positions, filters, translations, settings) are saved to the draft automatically.
+- When the draft differs from the live version, the version history shows **Draft · Unpublished changes**.
+
+## Publish
+
+Click **Publish** in the top bar. The **Publish changes** dialog creates the next version (v1, v2, v3 and so on) and makes it live for everyone viewing the dashboard.
+
+You can add a note, **What changed?**, of up to 200 characters, for example "Added Q4 targets to the KPI row". The note is shown in the version history.
+
+Publish is unavailable when the draft has no changes.
+
+## Version history
+
+Open the dropdown next to **Publish** to see every published version, grouped by month. Each entry shows its note or version number, the date, who published it, and a **Live** label on the version viewers currently see.
+
+### View an older version
+
+Click a version to open the dashboard as it was in that version. It is read-only. A **Viewing vN** label shows which version you are looking at; close it to go back to your draft.
+
+### Restore a version
+
+While viewing a version, click **Restore**. That version becomes your draft and replaces the current draft. The live dashboard stays as it is until you publish, so you can check the restored draft first.
+
+Restored versions are marked **Restored from vN** in the history.
+
+## Other things with versions
+
+- Reusable queries in the [Query library](/query-library/#versions) have their own versions. A chart stays on the query version it was built on until someone updates it.
+- [Analytics portals](/customer-facing/portals/) are published separately from the dashboards in them.

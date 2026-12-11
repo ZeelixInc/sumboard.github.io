@@ -1,16 +1,58 @@
 # Default filters
-Default filters in Sumboard provide essential filtering capabilities that are readily available for use. These include the time range filter and aggregation filter, which help users quickly and effectively narrow down their data for more precise analysis.
 
-* **Time Range Filter**: Allows users to filter data based on specific date ranges and compare over period.
-* **Aggregation Filter**: Enables data aggregation over different periods such as daily, weekly, or monthly, providing a summarized view of the data.
+Time range and aggregation are the two filters almost every dashboard uses. New workspaces already have one of each, with the keys `time_range` and `aggregation`.
 
 ## Adding a default filter
-To add a default filter navigate to **Filters** section. Click on the **Add a filter** button.
+
+Open **Filters** and click **Add a filter**.
 
 ![Add a default filter](add_filter.jpg)
 
-In the modal that opens you have to specify:
-* **Filter name**: Enter a descriptive name. It will be the filter label and it can be overriden on the dashboard level.
-* **Filter type**: Choose the appropriate filter type.
-* **Filter key**: Specify the filter key, which is used in the query to apply the filter to specific charts. This ensures that the aggregation filter is applied correctly to the data.
-* **Default value**: Define the default values. These values determine the initial state of the filter when the dashboard is loaded. You can override the default value on the dashboard level if needed.
+Fill in:
+
+- **Filter name**: the title shown in the filter bar.
+- **Filter type**: **Time range filter** or **Aggregation filter**.
+- **Filter key**: the name used in queries, for example `time_range`.
+- **Default value**: the value the filter has when a dashboard opens.
+
+## Time range filter
+
+Viewers pick a date range from a calendar.
+
+**Relative ranges:** Today, Yesterday, Last week, Last month, Last 7 days and Last 30 days. A relative range moves with the calendar: a dashboard set to "Last 30 days" always shows the most recent 30 days.
+
+**Custom range:** any start and end date. The time of day can be included; **Set default time of day** in the filter's settings gives the range a default start and end time.
+
+**Compare:** viewers can compare the range with another period:
+
+- Preceding period
+- Preceding period (match day of week)
+- Same period last year
+- Same period last year (match day of week)
+- Custom
+
+See [Compare](/customer-facing/compare/).
+
+In a query, use the filter as a condition on a date column:
+
+```sql
+WHERE {created_at:time_range}
+```
+
+Per dashboard you can limit how many days a range may cover, turn comparing off, and hide the time of day. See **Calendar** in the [dashboard settings](/dashboard-editor/configuration/#calendar).
+
+## Aggregation filter
+
+Viewers choose how dates are grouped: **Hour**, **Day**, **Week**, **Month**, **Quarter** or **Year**.
+
+In a query, wrap the date column you group by:
+
+```sql
+SELECT {created_at:aggregation} AS period, COUNT(*) AS orders
+FROM orders
+WHERE {created_at:time_range}
+GROUP BY 1
+ORDER BY 1
+```
+
+The same chart then shows orders per day, per week or per month, depending on what the viewer picks.

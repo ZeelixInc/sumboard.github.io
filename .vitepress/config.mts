@@ -4,7 +4,7 @@ import { withMermaid } from "vitepress-plugin-mermaid";
 // https://vitepress.dev/reference/site-config
 const config = defineConfig({
   title: "Sumboard docs",
-  description: "Sumboard is a low-code tool for embedding interactive analytics into B2B SaaS products.",
+  description: "Documentation for Sumboard, embedded analytics for B2B SaaS products: connect your data, build dashboards and embed them in your application.",
   base: "/",
   locales: {
     root: {
@@ -26,7 +26,7 @@ const config = defineConfig({
           { text: "What is Sumboard", link: "/" },
           { text: "Connect your data", link: "/getting-started/connect-your-data/" },
           { text: "Create a dashboard", link: "/getting-started/create-dashboard/" },
-          { text: "Query your data", link: "/getting-started/work-with-data/" },
+          { text: "Build your dashboard", link: "/getting-started/work-with-data/" },
           { text: "Share or embed", link: "/getting-started/share-embed/" },
         ],
       },
@@ -37,6 +37,13 @@ const config = defineConfig({
           { text: "Database security", link: "/data-sources/database-security/" },
           { text: "Allow connections from Sumboard IP addresses", link: "/data-sources/allow-sumboard/" },
           { text: "API data source connection", link: "/data-sources/api-connection/" },
+          { text: "Safeguards", link: "/data-sources/safeguards/" },
+        ],
+      },
+      {
+        text: "Query library",
+        items: [
+          { text: "Reusable queries", link: "/query-library/" },
         ],
       },
       {
@@ -46,7 +53,7 @@ const config = defineConfig({
           { text: "Query editor", link: "/dashboard-editor/query-editor/" },
           { text: "Chart configuration", link: "/dashboard-editor/chart-configs/" },
           { text: "Filters", link: "/dashboard-editor/filters/" },
-          { text: "Localization", link: "/dashboard-editor/localization/index.md" },
+          { text: "Localization", link: "/dashboard-editor/localization/" },
           { text: "Dashboard settings", link: "/dashboard-editor/configuration/" },
           { text: "Caching", link: "/dashboard-editor/caching/" },
           { text: "Sharing and embedding", link: "/dashboard-editor/sharing/" },
@@ -56,8 +63,8 @@ const config = defineConfig({
         text: "Layouts",
         items: [
           { text: "Introduction", link: "/layouts/" },
-          { text: "Desktop layout", link: "/layouts/desktop/" },
-          { text: "PDF layout", link: "/layouts/pdf/" },
+          { text: "Screen view", link: "/layouts/desktop/" },
+          { text: "PDF view", link: "/layouts/pdf/" },
           { text: "Mobile layout", link: "/layouts/mobile/" },
         ],
       },
@@ -65,9 +72,10 @@ const config = defineConfig({
         text: "Customer-facing features",
         items: [
           { text: "Introduction", link: "/customer-facing/" },
-          { text: "Compare feature", link: "/customer-facing/compare/" },
-          { text: "Reports", link: "/customer-facing/reports/" },
+          { text: "Compare", link: "/customer-facing/compare/" },
+          { text: "Exports and reports", link: "/customer-facing/reports/" },
           { text: "Scheduling", link: "/customer-facing/schedules/" },
+          { text: "Analytics portals", link: "/customer-facing/portals/" },
         ],
       },
       {
@@ -76,7 +84,7 @@ const config = defineConfig({
           { text: "Introduction", link: "/filters/" },
           { text: "Default filters", link: "/filters/default/" },
           { text: "Custom filters", link: "/filters/custom/" },
-          { text: "External filters", link: "/filters/external/" },
+          { text: "External and token filters", link: "/filters/external/" },
         ],
       },
       {
@@ -88,14 +96,15 @@ const config = defineConfig({
           { text: "Embed with static token parameter", link: "/embedding/static-token/" },
           { text: "Embed with your app filters", link: "/embedding/app-filters/" },
           { text: "Dashboard localization", link: "/embedding/localization/" },
+          { text: "Embed a portal", link: "/embedding/portal/" },
         ],
       },
       {
         text: "Charts",
         items: [
           { text: "Introduction", link: "/charts/" },
-          { text: "Bar", link: "/charts/bar/" },
-          { text: "Line", link: "/charts/line/" },
+          { text: "Bar, grouped and stacked bar", link: "/charts/bar/" },
+          { text: "Line and grouped line", link: "/charts/line/" },
           { text: "Pie", link: "/charts/pie/" },
           { text: "Doughnut", link: "/charts/doughnut/" },
           { text: "Text", link: "/charts/text/" },
@@ -108,7 +117,13 @@ const config = defineConfig({
       {
         text: "Versioning",
         items: [
-          { text: "Introduction", link: "/versioning/" },
+          { text: "Drafts, publishing and history", link: "/versioning/" },
+        ],
+      },
+      {
+        text: "AI",
+        items: [
+          { text: "AI in Sumboard", link: "/ai/" },
         ],
       },
       {
@@ -119,6 +134,8 @@ const config = defineConfig({
           { text: "Dashboard themes", link: "/administration/customization/" },
           { text: "Notifications", link: "/administration/notifications/" },
           { text: "Export settings", link: "/administration/export/" },
+          { text: "Schedule settings", link: "/administration/schedule/" },
+          { text: "AI settings", link: "/administration/ai/" },
           { text: "Profile settings", link: "/administration/profile/" },
         ],
       },

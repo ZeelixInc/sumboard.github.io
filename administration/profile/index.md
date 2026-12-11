@@ -1,8 +1,10 @@
 # Profile settings
 
-In the profile settings, you can update your personal information, such as your name and password, to keep your account secure and up-to-date.
+Your profile holds your personal details. Open it from the profile link in the top bar of the Editor.
 
 ![Profile settings](profile.jpg)
 
-* Change your display name as it appears in your organization.
-* Update your password to maintain the security of your account.
+- **Update name**: the name shown to your team, for example next to the dashboards and versions you created.
+- **Update password**: a password needs at least 8 characters, with an uppercase letter, a lowercase letter, a number and a special character.
+
+Profile settings are yours alone. Settings for the whole team are in [Workspace settings](/administration/).

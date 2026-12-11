@@ -1,30 +1,46 @@
-# Reports
-Reports are documents generated based on your dashboards, which can be downloaded directly or sent via email using [Schedules](/customer-facing/schedules/). Sumboard offers three types of reports:
-* Excel
-* PDF
-* Image
+# Exports and reports
+
+Viewers can download a dashboard or a single chart, or have a dashboard sent by email with [Schedules](/customer-facing/schedules/). Exports use the filters that are applied at that moment.
+
+| | PDF | Excel | CSV | Image |
+|---|---|---|---|---|
+| Whole dashboard | Yes | Yes | | Yes |
+| Single chart | | Yes | Yes | Yes |
+
+Dashboard exports are in the menu of the dashboard, chart exports in the menu of each chart.
 
 ## Excel
-When creating an Excel report from a dashboard, each chart is exported to its own worksheet, named after the chart. The file name will include the dashboard name and the generation time. By default, the Excel report will not include images but will list the applied filters and the generation date.
+
+A dashboard export creates one workbook with a worksheet for each chart, named after the chart. It contains the data, the applied filters and the date it was generated.
 
 ![Excel export](excel-demo.jpg)
 
-For Excel exports, we support the compare feature. If compare is enabled, the generated Excel file will include the comparison data in a new tab. 
+When the viewer is [comparing periods](/customer-facing/compare/), the comparison values are added as extra columns.
 
-Excel reports can be customized in [Workspace settings](/administration/export/) to align with your brand guidelines and specific requirements.
+To make Excel files match your brand, upload your own Excel template in the [Export settings](/administration/export/#excel-template).
+
+## CSV
+
+Every chart can be exported to CSV, with up to 50,000 rows. A CSV file contains the current period only, without comparison values.
 
 ## PDF
-Export a dashboard as a PDF. The resulting dashboard will be a snapshot of what's visible in the dashboard at the time of export. 
 
-By default it will show dashboard name and sumboard logo only on the first page. Chart name, applied filters and generation date on each page. You can add a custom logo and change the PDF settings as page size, layout and font size in the [Export settings](/administration/export/).
+A PDF export follows the dashboard's [PDF view](/layouts/pdf/), so it can have its own chart order, sizes and hidden charts. Tables keep the sort order the viewer has on screen.
+
+The PDF shows the dashboard's title, description and your logo, the applied filters and the date it was generated. Paper size, orientation, font size and logo are set in the [Export settings](/administration/export/#pdf-settings) and can be changed per dashboard.
 
 ![PDF export](pdf-export.jpg)
 
 ## Image
-In case of image, it will take a screenshot of the entire dashboard or an individual chart.
+
+An image export is a picture of the whole dashboard or of one chart.
 
 ![Image export](dashboard.jpg)
 
+## File names
+
+By default a file is named after the dashboard and the date it was generated. You can change the pattern, for example to include the time range, in the [Export settings](/administration/export/#file-name).
+
 :::info
-Both PDF and Excel reports can be customized in [Workspace settings](/administration/) to align with your brand guidelines and specific requirements.
+Which export formats are available depends on your plan.
 :::
