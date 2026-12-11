@@ -1,23 +1,64 @@
 # Embed dashboard with a static token parameter
-This method is commonly used when you need to offer the same dashboard to multiple users within your application while ensuring each user accesses only their personalized data.
 
-Token type filters are typically initialized on the backend as parameters and should not be transmitted from the frontend. Below is an example demonstrating how to implement filters during token generation:
-```js
-const user: FilterUnknown['values'] = [
-  {
-    value: 'user-uuid',
-    label: 'FirstName, LastName',
-  }
-];
+Use this method when many customers use the same dashboard and each of them must see only their own data. Your back-end puts the customer's identity into the token, and the dashboard's queries filter on it. The viewer cannot see or change the value.
 
-const params: FiltersValues = { user };
+## 1. Create a token filter
 
-const token = sign({ st, params }, companySecretKey);
+In the Editor, open **Filters**, click **Add a filter** and create a filter of type **Token filter**. Give it a key, for example `customer`. See [External and token filters](/filters/external/).
+
+## 2. Use it in your queries
+
+Reference the filter wherever the data has to be limited to the customer:
+
+```sql
+SELECT order_date, amount
+FROM orders
+WHERE {customer_id:customer}
+  AND {order_date:time_range}
 ```
-In this example, we define a user filter with a single value of "user-uuid" and a label of "FirstName, LastName". Subsequently, we create a <code>params</code> object containing the user filter and utilize the <code>sign</code> method from the <code>jsonwebtoken</code> package to generate a token incorporating the <code>params</code> object. 
 
-Upon utilizing this token to embed a Sumboard dashboard, the user filter will automatically be applied to the dashboard, ensuring personalized data for each user.
+:::tip
+Instead of adding this condition to every query by hand, define it once as a [safeguard](/data-sources/safeguards/) on the data source. Sumboard then adds it to every query on the protected tables, and blocks a query when the value is missing.
+:::
+
+## 3. Put the value in the token
+
+Add the value under `params` when your back-end signs the token. Each key in `params` is a filter key, and its value is a list of filter values:
+
+```js
+import { sign } from 'jsonwebtoken';
+
+const st = '<DASHBOARD_SHARED_TOKEN>';
+const companySecretKey = '<COMPANY_SECRET_KEY>';
+
+const params = {
+  customer: [{ value: 'customer-42', label: 'Acme Inc.' }],
+};
+
+const token = sign({ st, params }, companySecretKey, { expiresIn: '1h' });
+```
+
+- `value` is what the query receives. Take it from your own session or database, never from a value the browser sends.
+- `label` is optional. It is the text shown for this value in the filter bar and in exports.
+
+With TypeScript, the types come from `@sumboard/types`:
+
+```ts
+import { FiltersValues, FilterUnknown } from '@sumboard/types';
+
+const customer: FilterUnknown['values'] = [{ value: 'customer-42', label: 'Acme Inc.' }];
+
+const params: FiltersValues = { customer };
+```
+
+When the dashboard is loaded with this token, the `customer` filter is applied to every query that references it.
+
+## Good to know
+
+- Values in the token take priority over everything else. A viewer's selection, a value sent through the SDK or a filter's default cannot replace them.
+- You can put any filter in `params`, not only token filters. A time range or custom filter set in the token is fixed for that viewer.
+- [Scheduled reports](/customer-facing/schedules/) belong to the token parameters they were created with. A viewer only sees the schedules created with the same `params`.
 
 :::warning
-Take care to ensure the security of your token, especially when passing sensitive data in the params object.
+The token is signed, not encrypted: anyone who has it can read its contents. Put identifiers in `params`, not secrets, and give the token an expiry.
 :::

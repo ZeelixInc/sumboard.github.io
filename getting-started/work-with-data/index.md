@@ -1,24 +1,44 @@
 # Build your dashboard
-The dashboard editor in Sumboard allows you to query and visualize your data. Once you've added a data source and created a dashboard, you're ready to start building.
 
-## Start with a chart
-In Sumboard, building a dashboard begins with selecting a chart. These charts are the building blocks of your dashboard. You can resize and drag-and-drop charts to design your dashboard as desired.
+In the dashboard editor you add charts, give each chart a query, and arrange the result. This page walks through one chart from start to finish.
+
+## Add a chart
+
+Click **Add chart** in the top bar and choose a chart type. The chart is added to the dashboard, where you can drag and resize it.
 
 ![Add a chart](add_a_chart.jpg)
 
-## Select a data source
-To query your data, start by selecting a data source. This could be from your connected databases, APIs, or the demo data provided by Sumboard. Simply click on a chart, then click the "Edit query" button in the chart configuration sidebar. From the query editor, choose the data source you want to work with.
+## Choose where the data comes from
+
+Select the chart to open its sidebar. Under **Data source**, choose the **Query type**:
+
+- **Query library**: use a query that your team has already published. The chart uses that query as it is. See the [Query library](/query-library/).
+- **Custom query**: write a query for this chart.
 
 ![Choose data](choose-data.jpg)
 
-## Bring your data to dashboard
-After selecting your data source, pull the relevant data into your dashboard. Use the query editor, which supports both SQL and API requests, to write your query. Click the Run button (`Ctrl/Cmd + Enter`) to execute the query.
+## Write a query
 
-![Working with query editor](query-data.jpg) 
+For a custom query, open the query editor, choose the data source and write your SQL (or an API URL for a REST API source). Click **Run Query** or press `Ctrl/Cmd + Enter`.
 
-The Results table below the query editor will display up to 10 rows of your query results. If you're satisfied with the query results, click the Save button (`Ctrl/Cmd + S`).
+![Working with query editor](query-data.jpg)
 
-## Configure your visualization
-Customize your chart to accurately represent your data. Adjust settings such as chart type, labels, axes, column types, and formats to enhance clarity and impact.
+The results table shows a preview of the first rows (100 by default). When the result looks right, click **Save** or press `Ctrl/Cmd + S`.
+
+To make the chart react to dashboard filters, add filter placeholders such as `{created_at:time_range}` to the query. See the [Query editor](/dashboard-editor/query-editor/).
+
+## Configure the chart
+
+Back in the sidebar, the **Data** tab maps your columns to the chart (axes, values, formats) and the **Style** tab controls how it looks (title, legend, labels, sorting).
 
 ![Chart config](chart-config.jpg)
+
+See [Chart configuration](/dashboard-editor/chart-configs/) and the page of each [chart type](/charts/).
+
+## Publish
+
+Your changes are saved as a draft. Viewers keep seeing the last published version until you click **Publish**. See [Versioning](/versioning/).
+
+## Next step
+
+[Share or embed](/getting-started/share-embed/) your dashboard.

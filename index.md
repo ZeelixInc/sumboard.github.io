@@ -1,43 +1,40 @@
 ---
-# https://vitepress.dev/reference/default-theme-home-page
 layout: doc
-
-hero:
-  name: "Sumboard docs"
-  text: "Documentation"
-  image: /sumboard-logo.png
-  actions:
-    - theme: brand
-      text: Charts examples
-      link: /charts/
-    - theme: alt
-      text: Settings
-      link: /settings/
 ---
 
 # Sumboard documentation
 
 ## What is Sumboard
 
-Sumboard is a low-code tool for embedding interactive analytics into B2B SaaS products. It helps developers and product teams create customizable dashboards, connect multiple data sources, and provide real-time insights to their users.
+Sumboard is embedded analytics for B2B SaaS products. You connect your data, build dashboards in the Sumboard Editor, and embed them in your own application, where each of your customers sees only their own data.
 
 <iframe width="720" height="405" src="https://www.youtube.com/embed/axiOg4k_E4A?si=IB8Ks4HNHMe80rsz" title="Sumboard - embedded analytics" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen controls=0 modestbranding=1></iframe>
 
-## The fastes way to create Customer-facing analytics
-
-Sumboard is the quickest way to build customer-facing analytics. Growing SaaS companies use Sumboard to:
-* **Quickly set up interactive dashboards** that can be embedded in external apps. 
-* **Improve slow and outdated reportings** without getting stucked in development and maintenance. 
-* **Provide a better use experience** with features like filtering, comparison, email schedules and exports.
-
-# How is Sumboard different
+## What you can do with Sumboard
 
 ![Sumboard dashboard editor](sumboard-dashboard-intro.jpg)
 
-Sumboard stands out by offering a simple and straightforward approach to embedding customer-facing analytics. Unlike other solutions that can be complex, expensive and time-consuming, Sumboard allows you to:
-* **Connect data sources**: Seamlessly integrate with various SQL or API data sources.
-* **Query data**: Use an intuitive query editor to retrieve the necessary data.
-* **Build visualizations**: Create interactive dashboards and visualizations with an easy drag-and-drop interface.
-* **Embed dashboards**: Quickly embed the final dashboards into your product, providing immediate value to your users.
+- **Connect your data.** Query PostgreSQL, MySQL, Microsoft SQL Server and MariaDB databases, or your own REST API. See [Data connections](/data-sources/).
+- **Build dashboards.** Write a query, pick a chart and arrange the dashboard by dragging. See the [Dashboard editor](/dashboard-editor/) and the [chart types](/charts/).
+- **Write a query once and reuse it.** Publish queries to the [Query library](/query-library/), so every chart built on them uses the same reviewed logic.
+- **Keep every customer's data separate.** [Safeguards](/data-sources/safeguards/) add your tenant conditions to every query, so a forgotten `WHERE` cannot expose one customer's data to another.
+- **Embed in your product.** Use the [Sumboard SDK](/embedding/) to embed a single dashboard or a whole [Analytics portal](/customer-facing/portals/), with your own filters, language and theme.
+- **Let your customers help themselves.** Viewers can filter, [compare periods](/customer-facing/compare/), [export](/customer-facing/reports/) to Excel, CSV, PDF and image, and [schedule reports by email](/customer-facing/schedules/). In a portal they can also build their own dashboards and ask questions about their data in plain language.
+- **Publish with control.** Dashboards have drafts, published [versions](/versioning/) and a full version history you can restore from.
 
-Sumboard eliminates the need for extensive development and maintenance, allowing your team to focus on core product while still delivering high-quality analytics to your customers.
+## Where to start
+
+1. [Connect your data](/getting-started/connect-your-data/)
+2. [Create a dashboard](/getting-started/create-dashboard/)
+3. [Build your dashboard](/getting-started/work-with-data/)
+4. [Share or embed it](/getting-started/share-embed/)
+
+New workspaces come with a demo data source and a demo dashboard, so you can try everything before connecting your own database.
+
+## What's new
+
+Product updates are published in the [changelog](https://www.sumboard.io/changelog).
+
+## Need help?
+
+Write to [support@sumboard.io](mailto:support@sumboard.io).

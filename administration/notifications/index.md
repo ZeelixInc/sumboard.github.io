@@ -1,16 +1,22 @@
-# Configure email sender
-In the Notification Settings section, you can manage and customize the email notifications sent through Sumboard. Fill in the form below to overwrite Sumboard’s default settings with your preferred configurations.
+# Notifications
+
+The **Notifications** page controls the emails Sumboard sends on your behalf: the [scheduled reports](/customer-facing/schedules/) your viewers set up.
 
 ![Notification settings](notification.jpg)
 
-## Modify sender info
+## Sender
 
-By default, all emails are sent from no-reply@sumboard.io. You can configure a custom sender email address by contacting Sumboard's support. Additionally, you will need to authenticate your DNS. For more information on DNS authentication, please refer to [SendGrid's documentation](https://docs.sendgrid.com/ui/sending-email/senders).
+By default, scheduled emails are sent from a Sumboard address. To send them from your own address and domain, write to support@sumboard.io. We set up the sender with you; this includes adding DNS records to your domain so that your emails are delivered reliably.
 
-## Support Email
+## Support email
 
-Add a support email that will appear in the footer of every email notification. This ensures that your recipients can easily reach out for assistance if needed. Simply fill in the designated field with your support email address.
+The support email is shown in the footer of every scheduled email, so recipients know where to ask for help. Enter the address of your own support team.
 
-## Unsubscribe Page
+## Unsubscribe pages
 
-Set your company’s page where customers can unsubscribe from scheduled emails.
+Every scheduled email has an unsubscribe link. After someone unsubscribes, Sumboard shows a default confirmation page. To show your own pages instead, enter two URLs:
+
+- the page to show when unsubscribing **succeeded**
+- the page to show when it **failed**, for example because the link is no longer valid
+
+A recipient who unsubscribes is removed from that schedule only.

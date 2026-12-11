@@ -1,26 +1,36 @@
-# Line Chart
+# Line charts
 
 ![Line chart](line.jpg)
 
-Line charts are effective for displaying trends over time. They use lines to connect data points on a two-dimensional plane, with each point representing a value for a given category or time period.
+Line charts show how values change over time. Sumboard has two line chart types, and you can switch between them from the **Type** select in the chart sidebar:
 
-## Configuration Options
+- **Line Chart**: one line per measure.
+- **Grouped Line**: one line per value of a second dimension.
 
-In the configuration sidebar, customize the line chart with the following options:
+## Data tab
 
-- **Chart type**: Switch between different chart types to visualize your data. Sumboard will map the columns based on its best guess.
-- **Chart title**: Add or disable the chart title to provide context to your data.
-- **X-axis**: Select the column to display on the x-axis. You can enable a single column for x-axis.
-- **Y-axis**: Choose the column for the y-axis. Multiple columns are allowed for the y-axis.
-- **Column titles**: Customize the titles of the columns displayed on the chart.
-- **Column type**: Choose from **Date/time**, **number**, **currency**, **percent**, or **string** for each column.
+- **X-axis**: the column with the dates or categories.
+- **Y-axis**: the column with the values. Use **Add axis** to show more than one measure.
+- **Group by**: the column that splits the data into separate lines. Choosing a **Group by** column on a Line Chart turns it into a Grouped Line; clearing it turns it back.
 
-### Column type options
+For each column you can set a **Display name**, the **Column Type** and its format. See [column types and formats](/charts/#column-types-and-formats).
 
-- **Number**: Define the number of decimal places to display.
-- **Currency**: Specify the currency placeholder (default is set in workspace settings).
-- **Duration**: Select the style for displaying duration: Narrow, Short, or Long. Duration types are used for displaying specific durations (e.g., 3 seconds).
+**Skip compare** excludes a column from the comparison period when viewers use [Compare with](/customer-facing/compare/).
 
-## Grouped line chart
+## Style tab
 
-The grouped line chart allows you to organize data into groups and compare values across these groups using lines. It shares the same configuration settings as the grouped bar chart, where you can select rows and columns instead of x and y axes for comparison.
+- **Chart title** and **Hide border**.
+- **Area fill**: fills the area under the lines.
+  - **None**: plain lines.
+  - **Absolute**: each line is filled down to the axis.
+  - **Cumulative**: the areas are stacked on top of each other.
+  - **100% normalised**: the areas are stacked and shown as a share of 100%.
+- **Default sort**: the column to sort by and the order, **Ascending** or **Descending**.
+- **Data labels**: show the value at each point, with a **Position** and a **Background**.
+- **Grid lines**: both directions, horizontal only, or none.
+- **Legend position** (**Top**, **Bottom**, **Left**, **Right**) and **Legend alignment**.
+- **Show totals**: shows a total for each series in the legend. Choose the **Aggregation** (**Sum**, **Avg** or **Count**) and the **Total chip size** (**Small** or **Large**).
+
+## Aggregation
+
+Grouped Line charts have an **Aggregation** dropdown on the chart card: **None**, **Sum**, **Average**, **Min**, **Max**, **Count** or **Count distinct**. It controls how values are combined when several rows fall on the same point.

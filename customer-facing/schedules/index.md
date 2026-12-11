@@ -1,38 +1,67 @@
 # Schedules
-You and your customers can schedule email notifications to be sent at hourly, daily, weekly, or monthly intervals.
+
+With schedules, viewers get a dashboard by email at regular times, as PDF, Excel or image. They set it up once and the report arrives without anyone opening the dashboard.
 
 :::info
-To use this feature, ensure that `Allow schedules` is turned on for the embedding or shared link you are using.
+Viewers can use schedules when **Allow schedules** is turned on for the share link or embed they use. See [Sharing and embedding](/dashboard-editor/sharing/).
 :::
 
-When creating a schedule, the dashboard export (as Excel, PDF, or Image) will be sent to the specified emails, along with a custom message and subject, at the selected day and hour. Multiple schedules can be created for a given dashboard, each with its own unique settings.
-
 ## Creating a schedule
-To view and configure schedules, click the three dots in the top-right corner of the dashboard and select the Schedules option. A popup will appear displaying the currently active schedules. You can also delete schedules from this list.
+
+Viewers open the menu in the top-right corner of the dashboard and choose **Schedules**. The list shows their existing schedules, which they can edit or delete.
 
 ![Creating a scheduled list](schedules-list.jpg)
 
+A new schedule has these settings:
+
+- **To**: one or more email addresses.
+- **Subject** and **Message**: the subject and text of the email. Both can contain variables, see below.
+- **Attach files**: **Excel**, **PDF** or **Image**, at least one.
+- **Send method**: **Schedule** sends at fixed times. If the [custom schedule type](#custom-schedule-type) is turned on, there is a second option.
+- **Frequency**:
+  - **Daily**
+  - **Weekly**: on the days of the week you pick.
+  - **Monthly**: on the days of the month you pick, including "last day of the month" and options such as "last Friday of the month".
+  - **Yearly**: in the months and on the days you pick.
+- **Time**: the time of day, in steps of 15 minutes, in the viewer's own time zone.
+- **Filters**: send the report with the filters currently selected, or with the dashboard's default filters.
+
+**Send test email** sends the report once, right away, so the viewer can check it before saving.
+
+A dashboard can have any number of schedules, each with its own settings.
+
+## Variables in the subject and message
+
+| Variable | Replaced with |
+|---|---|
+| <code v-pre>{{dashboardName}}</code> | The name of the dashboard |
+| <code v-pre>{{time_range}}</code> | The time range of the report |
+| <code v-pre>{{aggregation}}</code> | The selected aggregation |
+| <code v-pre>{{filterCount}}</code> | The number of applied filters |
+| <code v-pre>{{generatedDate}}</code> | The date and time the report was generated |
+
+A relative time range such as "Last 30 days" is worked out again every time the report is sent.
+
+## Who sees which schedules
+
+In an embedded dashboard, schedules belong to the token parameters they were created with. A viewer sees and manages only the schedules created with the same `params`, so one customer never sees another customer's schedules. See [Embed with a static token parameter](/embedding/static-token/).
+
+Recipients do not need to log in to receive a report.
+
+## Unsubscribing
+
+Every email has an unsubscribe link. A recipient who unsubscribes is removed from that schedule, and a schedule with no recipients left is deleted. By default the link leads to a Sumboard page; you can send people to your own page instead, see [Notifications](/administration/notifications/).
+
+## Custom schedule type
+
+Besides fixed times, a schedule can be sent when your own system says so, for example right after your nightly import has finished.
+
+Turn this on in [Schedule settings](/administration/schedule/), where you also give the option the name your viewers see. Viewers then choose it as the **Send method** when they create a schedule, and your system triggers the email with an API call.
+
+## Email sender
+
+Emails are sent from a Sumboard address unless you have set up your own sender. See [Notifications](/administration/notifications/).
+
 :::info
-Each user with a different token will have unique schedules.
+Whether scheduled emails are available, and how many you can send per month, depends on your plan.
 :::
-
-To create a schedule, you need to specify the following options:
-- **Send to**: A list of email addresses that will receive the report (minimum one address).
-- **Subject**: The subject of the email.
-- **Message**: The body of the email. You can include variables such as specific filter values, dashboard name, and filter count.
-- **Format**: The types of reports to attach to the email. Available formats are **Excel**, **PDF**, and **Image** (minimum one attachment required).
-- **Type**: A radio button to choose between Time-based (automatic) or Custom trigger scheduling.
-
-If the type is **Custom Trigger**, a trigger URL will be generated that can be activated through a POST request with an organization token. If the type is **Time-based**, additional configuration is required.
-
-You can choose from four time-based orientations:
-- **Day**: Configure the interval between days when the email will be sent.
-- **Week**: Configure the interval between weeks and the specific day of the week. 
-- **Month**: Set the interval between months and specify either specific month days or relative days (e.g., last day of the month).
-- **Year**: Set the interval between years, specify the months, and the days within those months, or use relative dates.
-
-For all four cases, you need to specify the exact time when the email will be sent.
-:::info
-The emial will always include a link to unsubscribe from the schedule. By default it will be a Sumboard link, but you can configure a custom one from [Notification settings](/administration/notifications/)
-:::
-

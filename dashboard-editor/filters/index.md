@@ -1,18 +1,32 @@
 # Filters
 
-You can apply filters to any chart, enabling your customers to interact with and explore the data. Filters can be based on various criteria, such as date ranges, specific data values, or custom conditions, allowing for a more tailored and interactive data experience.
-
-## Applying filters
-To apply apply a filter to a chart follow this [refference](/dashboard-editor/query-editor/#applying-filters). 
+Filters let viewers explore a dashboard: pick a date range, change the grouping, or narrow the data to certain values. A filter appears on a dashboard when at least one of its charts uses it in a query.
 
 ![Time range filter](filter.jpg)
 
-## Filter types
-Sumboard supports the following filter types to enhance data interactivity:
-* **Time range** - This filter allows users to specify a date range and compare data between two different time periods.
-* **Aggregation** - Aggregates data values based on selected intervals such as daily, weekly, monthly, or yearly, providing a summarized view of the data.
-* **Custom** - User-created filters that appear in the top bar as a selectable UI element. These filters derive their values from the queries you set up, offering tailored filtering options.
-* **External** - Filters that do not fit into the above categories. You control the UI and the values, but in Sumboard, they will appear as a simple input field for string values.
+## How filters get onto a dashboard
 
-## Filter label
-The display name for the filter, shown instead of the raw filter label. You can specify this name when creating the filter or at the dashboard level.
+1. Create the filter once for the workspace, in the **Filters** section. See [Filtering](/filters/).
+2. Reference it in a chart's query with a placeholder, for example `WHERE {created_at:time_range}`. See [Filters in queries](/dashboard-editor/query-editor/#filters-in-queries).
+
+The filter then shows in the filter bar at the top of the dashboard and applies to every chart whose query references it. Charts show how many filters apply to them.
+
+## Filter types
+
+- **Time range**: a calendar for picking a date range, with an option to compare it to another period.
+- **Aggregation**: groups dates by hour, day, week, month, quarter or year.
+- **Custom**: a dropdown with values that come from a query you write.
+- **External**: a filter whose control lives in your own application, outside the dashboard.
+- **Token**: a value set by your back-end in the embed token, such as the customer's ID. Viewers cannot see or change it.
+
+## Calendar options
+
+The calendar of the time range filter is configured per dashboard, under **Calendar** in the [dashboard settings](/dashboard-editor/configuration/): whether viewers can compare periods, the maximum number of days a range can cover, and whether the time of day is shown.
+
+## Filter names
+
+Each filter has a display name that is shown in the filter bar. Set it when you create the filter. Filter names are translated together with the rest of the dashboard; see [Localization](/dashboard-editor/localization/).
+
+## Filters for viewers
+
+On a share link or an embed you decide whether viewers can use filters at all, and which ones. See [Sharing and embedding](/dashboard-editor/sharing/).

@@ -1,13 +1,27 @@
 # Caching
-Caching in Sumboard enhances performance by temporarily storing frequently accessed data. This reduces the need to fetch the same data repeatedly, resulting in faster load times and a more responsive user experience. **By default caching is disabled**.
 
-## How it works:
-* When a dashboard is accessed for the first time, Sumboard fetches the required data from the data source.
-* The fetched data is then stored in the cache.
-* For subsequent accesses, Sumboard retrieves the data from the cache instead of fetching it again from the data source.
-* Cached data has an expiration time, after which it will be considered stale. Once the cache expires, Sumboard will fetch the data again from the data source and update the cache.
-* You can configure caching settings to control how long data should be stored in the cache before it expires. Just adjust the cache timeout.
+Caching stores the results of a dashboard's queries for a short time. When the same chart is opened again with the same filters, Sumboard shows the stored result instead of querying your database again. Dashboards load faster and your database gets fewer queries.
+
+**Caching is off by default.**
+
+## Turn on caching
+
+Open the [dashboard settings](/dashboard-editor/configuration/) and turn on **Use cached results** under **Appearance & performance**. Then set for how many minutes a result is kept. The default is 15 minutes.
+
+## How it works
+
+- The first time a chart is opened, Sumboard runs its query and stores the result.
+- Until the time you set has passed, the same chart with the same filters, time zone and dashboard version is served from the cache.
+- After that, the next view runs the query again and stores the new result.
+- Every combination of filter values is cached separately, so viewers with different filters, and customers with different token values, never share a result.
+- Only results of up to 10,000 rows and 10 MB are cached. Larger results are always queried live.
+
+Publishing a new version of the dashboard starts a fresh cache.
 
 :::info
-We don't store any data besides the cached information. Once the cache timeout expires, we remove this data as well.
+Cached results are the only data from your database that Sumboard stores. They are removed when the cache time expires.
+:::
+
+:::info
+Whether caching is available depends on your plan.
 :::
