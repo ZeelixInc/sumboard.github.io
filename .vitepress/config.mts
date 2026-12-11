@@ -1,11 +1,33 @@
 import { defineConfig } from "vitepress";
 import { withMermaid } from "vitepress-plugin-mermaid";
 
+const SITE_URL = "https://docs.sumboard.io";
+
+function canonicalUrl(relativePath: string) {
+  const route = relativePath
+    .replace(/(^|\/)index\.md$/, "$1")
+    .replace(/\.md$/, ".html");
+
+  return new URL(route, `${SITE_URL}/`).href;
+}
+
 // https://vitepress.dev/reference/site-config
 const config = defineConfig({
   title: "Sumboard docs",
   description: "Documentation for Sumboard, embedded analytics for B2B SaaS products: connect your data, build dashboards and embed them in your application.",
   base: "/",
+  // README.md holds notes for people working on this repository, not a docs page.
+  srcExclude: ["README.md"],
+  sitemap: {
+    hostname: SITE_URL,
+  },
+  transformHead: ({ pageData }) => {
+    if (pageData.isNotFound) return [];
+
+    return [
+      ["link", { rel: "canonical", href: canonicalUrl(pageData.relativePath) }],
+    ];
+  },
   locales: {
     root: {
       label: "English",
