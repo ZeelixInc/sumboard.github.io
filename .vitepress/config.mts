@@ -98,6 +98,8 @@ const config = defineConfig({
           { text: "Exports and reports", link: "/customer-facing/reports/" },
           { text: "Scheduling", link: "/customer-facing/schedules/" },
           { text: "Analytics portals", link: "/customer-facing/portals/" },
+          { text: "Chart builder", link: "/customer-facing/chart-builder/" },
+          { text: "Connect Claude or ChatGPT (MCP)", link: "/customer-facing/mcp/" },
         ],
       },
       {

@@ -16,8 +16,9 @@ Removing a dashboard from a portal, or deleting the portal, does not delete the 
 
 ## Settings
 
-- **Customization**: lets viewers change how charts look on the dashboards they created themselves.
+- **Customization**: lets viewers change how charts look on the dashboards they created themselves. With **Create charts** also on, they can build new charts. See [Chart builder](/customer-facing/chart-builder/).
 - **AI Ask Bar**: lets viewers ask questions about their data. See [Ask](#ask-questions-in-plain-language).
+- **External AI apps**: lets viewers connect their own AI app, such as Claude or ChatGPT. See [Connect Claude or ChatGPT to a portal](/customer-facing/mcp/).
 
 ## Publish and embed
 
@@ -38,6 +39,7 @@ The sidebar lists the portal's sections and dashboards, with a search box. Openi
 Under **My dashboards**, a viewer sees the dashboards they created. On their own dashboards they can:
 
 - rename and delete the dashboard
+- build new charts by drag and drop, if **Create charts** is on for the portal. See [Chart builder](/customer-facing/chart-builder/)
 - move, hide and remove charts
 - change how a chart looks (legend, aggregation, table and chart options), if **Customization** is on for the portal
 

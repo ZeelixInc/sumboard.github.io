@@ -143,3 +143,11 @@ iframe[src*=youtube] {
   max-width: 100%;
   padding-bottom: 10px;
 }
+
+/* Highlighted text in a page: <mark>...</mark> */
+.vp-doc mark {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: #fde047;
+  color: #1c1917;
+}
