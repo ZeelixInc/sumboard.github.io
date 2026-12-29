@@ -35,7 +35,7 @@ const token = sign(
   - `tenantId`: the customer (the company or account) the viewer belongs to.
   - `tenantUserId`: the individual user.
 
-Both are plain strings from your own system. A viewer needs both to create and edit their own dashboards. Without them, the viewer can still browse the dashboards you published in the portal.
+Both are plain strings from your own system. A viewer needs both to create and edit their own dashboards. Without them, the viewer can still browse the dashboards you published in the portal. Both are also needed to [connect an AI app](/customer-facing/mcp/).
 
 You can also pass `config` to set the language, time zone and formats. See [Dashboard localization](/embedding/localization/).
 

@@ -1,6 +1,6 @@
 # AI in Sumboard
 
-Sumboard uses AI in three places. In all of them, AI works inside the rules you have set: it uses your safeguards and your published queries, and it never gets around them.
+Sumboard uses AI in three places, and your customers can also connect their own AI app. In all of them, AI works inside the rules you have set: it uses your safeguards and your published queries, and it never gets around them.
 
 ## Ask: questions in plain language, for your customers
 
@@ -9,6 +9,10 @@ In an [Analytics portal](/customer-facing/portals/), your customers can type a q
 You decide which data sources the AI may use, and whether it may only build on published queries from your [Query library](/query-library/).
 
 See [Analytics portals](/customer-facing/portals/#ask-questions-in-plain-language).
+
+## Your customers' own AI apps
+
+The users of a portal can connect Claude, ChatGPT or another AI app through MCP, ask questions about their data there and save charts to their own dashboards. See [Connect Claude or ChatGPT to a portal](/customer-facing/mcp/).
 
 ## AI assistant in the query editor
 
